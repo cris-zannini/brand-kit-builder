@@ -1,6 +1,6 @@
-"""Funções de cor: hex <-> OKLCH, gamut sRGB, contraste WCAG e geração de paleta.
+"""Funções de cor: hex <-> OKLCH, CMYK, contraste WCAG.
 
-Parte da skill brand-kit-do-logo, de Cristiano Zannini (licença MIT).
+Parte da skill brand-kit-builder, de Cristiano Zannini (licença MIT).
 Só usa a biblioteca padrão do Python (3.9+).
 """
 import math
@@ -148,224 +148,17 @@ def hue_name(H, C=1.0, L=0.5):
     return "rosa"
 
 
-# ---------------------------------------------------------------- paleta
-
-# Pares de texto sobre fundo conferidos (mesmos nomes de variável do shadcn/ui).
-PARES = [
-    ("primary-foreground", "primary"),
-    ("foreground", "background"),
-    ("muted-foreground", "background"),
-    ("muted-foreground", "muted"),
-    ("card-foreground", "card"),
-    ("secondary-foreground", "secondary"),
-    ("accent-foreground", "accent"),
-    ("destructive", "background"),
-    ("sidebar-foreground", "sidebar"),
-    ("sidebar-primary-foreground", "sidebar-primary"),
-]
+# ---------------------------------------------------------------- uso no manual
 
 
-def _fg_for(bg, dark_text, light_text):
-    """Escolhe o texto (claro ou escuro) com mais contraste sobre bg."""
-    if contrast_oklch(dark_text, bg) >= contrast_oklch(light_text, bg):
-        return dark_text
-    return light_text
+def texto_sobre(fundo, claro="#FFFFFF", escuro="#1A1A1A"):
+    """Cor de texto (branco ou quase preto) com mais contraste sobre o fundo."""
+    return claro if contrast_hex(claro, fundo) >= contrast_hex(escuro, fundo) else escuro
 
 
-def _push_contrast(fg, bg, target=4.5, step=0.005):
-    """Muda só o L do texto até atingir o contraste alvo.
-
-    Tenta escurecer e clarear e fica com o menor desvio que funciona. Se nenhum
-    funcionar (fundo de luminosidade média), devolve o extremo com mais contraste;
-    o par aparece reprovado na tabela de contraste do kit.
-    """
-    L0, C, H = fg
-    best = None
-    for direction in (-1, 1):
-        L = L0
-        while 0.0 <= L <= 1.0:
-            if contrast_oklch((L, C, H), bg) >= target:
-                if best is None or abs(L - L0) < abs(best - L0):
-                    best = L
-                break
-            L += direction * step
-    if best is not None:
-        return (round(best, 4), C, H)
-    black, white = (0.0, 0.0, 0.0), (1.0, 0.0, 0.0)
-    return black if contrast_oklch(black, bg) >= contrast_oklch(white, bg) else white
-
-
-def neutral_hue(primary):
-    """Matiz dos neutros. Primário vermelho/laranja/rosa vira creme (H 70), senão o próprio H."""
-    L, C, H = primary
-    if C < 0.03:
-        return (0.0, 0.0)  # marca neutra: neutros cinza puro
-    if H < 50 or H > 340:
-        return (70.0, 1.0)
-    return (H, 1.0)
-
-
-def _status_colors(primary_h, mode):
-    """Erro, sucesso, alerta e informação, afastados do matiz da marca."""
-    base = {"destructive": 27.0, "success": 150.0, "warning": 75.0, "info": 245.0}
-    out = {}
-    for name, h in base.items():
-        if hue_distance(h, primary_h) < 25:
-            h = (h - 18) % 360 if name == "destructive" else (h + 25) % 360
-        if mode == "light":
-            out[name] = clamp_chroma(0.55 if name != "warning" else 0.62, 0.2, h)
-        else:
-            out[name] = clamp_chroma(0.70 if name != "warning" else 0.80, 0.17, h)
-    return out
-
-
-def _chart(primary, mode):
-    L0 = 0.58 if mode == "light" else 0.72
-    hues = [primary[2]]
-    for h in (150, 245, 80, 310, 25, 200):
-        if len(hues) == 5:
-            break
-        if all(hue_distance(h, x) >= 40 for x in hues):
-            hues.append(float(h))
-    chroma = max(primary[1], 0.10) if primary[1] >= 0.03 else 0.10
-    out = []
-    for i, h in enumerate(hues):
-        C = min(chroma, 0.16)
-        if i == 0 and primary[1] < 0.03:
-            out.append((L0, 0.0, 0.0))
-        else:
-            out.append(clamp_chroma(L0 + (0.06 if 60 <= h <= 110 else 0), C, h))
-    return out
-
-
-def gerar_paleta(primary_hex, secondary_hex=None):
-    """Gera tokens claro/escuro (nomes do shadcn/ui) a partir da cor principal do logo.
-
-    Retorna (tokens, notas): tokens = {"light": {nome: (L,C,H)}, "dark": {...}}.
-    """
-    notas = []
-    P = hex_to_oklch(primary_hex)
-    nh, use_c = neutral_hue(P)
-    c_small = 0.006 * use_c
-    c_soft = 0.012 * use_c
-    white = (0.985, c_small * 0.6, nh)
-    ink = (0.205, 0.012 * use_c, nh)
-
-    if P[1] < 0.03:
-        notas.append("O logo é neutro (preto, branco ou cinza): a cor principal ficou neutra e a "
-                     "cor de destaque está pendente.")
-
-    # ---------------- claro
-    light = {}
-    light["background"] = (0.99, c_small * 0.5, nh)
-    light["foreground"] = ink
-    light["card"] = (1.0, 0.0, 0.0) if use_c == 0 else (0.997, c_small * 0.3, nh)
-    light["card-foreground"] = ink
-    light["popover"] = light["card"]
-    light["popover-foreground"] = ink
-    prim = P
-    if P[0] > 0.80:
-        # Cor muito clara (amarelo, pastel): como fundo de botão vai bem, mas o texto sobre ela é escuro.
-        notas.append("A cor do logo é muito clara: funciona como fundo, mas não como cor de texto "
-                     "sobre branco. Para links e textos, use a versão escura gerada.")
-    light["primary"] = prim
-    light["primary-foreground"] = _fg_for(prim, ink, white)
-    light["secondary"] = (0.955, c_soft, nh)
-    light["secondary-foreground"] = (0.30, 0.02 * use_c, nh)
-    light["muted"] = (0.96, c_soft * 0.8, nh)
-    light["muted-foreground"] = (0.54, 0.015 * use_c, nh)
-    light["accent"] = (0.945, c_soft * 1.2, nh)
-    light["accent-foreground"] = ink
-    light["border"] = (0.905, c_soft, nh)
-    light["input"] = light["border"]
-    light["ring"] = clamp_chroma(min(max(P[0] + 0.12, 0.55), 0.75), min(P[1], 0.12), P[2])
-    st = _status_colors(P[2], "light")
-    light["destructive"] = st["destructive"]
-    light["success"] = st["success"]
-    light["warning"] = st["warning"]
-    light["info"] = st["info"]
-    for i, c in enumerate(_chart(P, "light"), 1):
-        light[f"chart-{i}"] = c
-    light["sidebar"] = (0.975, c_soft * 0.8, nh)
-    light["sidebar-foreground"] = ink
-    light["sidebar-primary"] = prim
-    light["sidebar-primary-foreground"] = light["primary-foreground"]
-    light["sidebar-accent"] = light["accent"]
-    light["sidebar-accent-foreground"] = ink
-    light["sidebar-border"] = light["border"]
-    light["sidebar-ring"] = light["ring"]
-
-    # ---------------- escuro
-    dark = {}
-    dbg = (0.165, c_small * 1.3, nh)
-    dfg = (0.965, c_small, nh)
-    dark["background"] = dbg
-    dark["foreground"] = dfg
-    dark["card"] = (0.205, c_small * 1.6, nh)
-    dark["card-foreground"] = dfg
-    dark["popover"] = dark["card"]
-    dark["popover-foreground"] = dfg
-    if P[1] < 0.03:
-        dprim = (0.92, 0.0, 0.0)
-    else:
-        dprim = clamp_chroma(min(max(P[0], 0.70), 0.82), P[1], P[2])
-    dark["primary"] = dprim
-    dark["primary-foreground"] = _fg_for(dprim, (0.18, 0.02 * use_c, nh), dfg)
-    dark["secondary"] = (0.27, c_soft, nh)
-    dark["secondary-foreground"] = dfg
-    dark["muted"] = (0.27, c_soft, nh)
-    dark["muted-foreground"] = (0.72, 0.015 * use_c, nh)
-    dark["accent"] = (0.29, c_soft * 1.2, nh)
-    dark["accent-foreground"] = dfg
-    dark["border"] = (0.30, c_soft, nh)
-    dark["input"] = (0.34, c_soft, nh)
-    dark["ring"] = clamp_chroma(0.60, min(P[1], 0.10), P[2])
-    st = _status_colors(P[2], "dark")
-    dark["destructive"] = st["destructive"]
-    dark["success"] = st["success"]
-    dark["warning"] = st["warning"]
-    dark["info"] = st["info"]
-    for i, c in enumerate(_chart(P, "dark"), 1):
-        dark[f"chart-{i}"] = c
-    dark["sidebar"] = (0.19, c_small * 1.5, nh)
-    dark["sidebar-foreground"] = dfg
-    dark["sidebar-primary"] = dprim
-    dark["sidebar-primary-foreground"] = dark["primary-foreground"]
-    dark["sidebar-accent"] = dark["accent"]
-    dark["sidebar-accent-foreground"] = dfg
-    dark["sidebar-border"] = dark["border"]
-    dark["sidebar-ring"] = dark["ring"]
-
-    # ---------------- ajustes de contraste automáticos
-    for mode in (light, dark):
-        for fg, bg in PARES:
-            if fg == "destructive":
-                continue
-            if contrast_oklch(mode[fg], mode[bg]) < 4.5:
-                mode[fg] = _push_contrast(mode[fg], mode[bg])
-        # destrutivo usado como texto sobre o fundo
-        if contrast_oklch(mode["destructive"], mode["background"]) < 4.5:
-            mode["destructive"] = _push_contrast(mode["destructive"], mode["background"])
-        mode["sidebar-primary-foreground"] = mode["primary-foreground"]
-
-    if secondary_hex:
-        S = hex_to_oklch(secondary_hex)
-        light["accent-brand"] = S
-        dark["accent-brand"] = clamp_chroma(min(max(S[0], 0.70), 0.82), S[1], S[2])
-
-    if hue_distance(P[2], 27) < 25 and P[1] >= 0.08:
-        notas.append("A cor da marca é próxima do vermelho de erro: o erro foi deslocado para outro "
-                     "tom, mas confira se os dois não se confundem.")
-    return {"light": light, "dark": dark}, notas
-
-
-def checar_contraste(tokens):
-    linhas = []
-    for mode in ("light", "dark"):
-        t = tokens[mode]
-        for fg, bg in PARES:
-            if fg in t and bg in t:
-                r = contrast_oklch(t[fg], t[bg])
-                linhas.append({"modo": "claro" if mode == "light" else "escuro",
-                               "texto": fg, "fundo": bg, "razao": round(r, 2), "ok": r >= 4.5})
-    return linhas
+def escurecer_para_contraste(cor, fundo="#FFFFFF", alvo=4.5):
+    """Mesma matiz, mais escura, até ter o contraste pedido sobre o fundo (para títulos)."""
+    L, C, H = hex_to_oklch(cor)
+    while contrast_hex(oklch_to_hex(L, C, H), fundo) < alvo and L > 0.05:
+        L -= 0.01
+    return oklch_to_hex(L, C, H)

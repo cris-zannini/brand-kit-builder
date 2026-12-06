@@ -1,0 +1,364 @@
+{
+  "versao_kit": 2,
+  "gerado_em": "2026-12-06",
+  "gerador": "brand-kit-builder",
+  "documento": {
+    "versao": "1.0",
+    "tipo": "Documento interno",
+    "ano": 2026,
+    "contato": "Em caso de dúvida, consulte a equipe de marca antes de aplicar."
+  },
+  "capa": {
+    "fundo": "#E8F0FE",
+    "logo": "original"
+  },
+  "marca": {
+    "nome": "Nuvem",
+    "tagline": {
+      "valor": "Suas memórias, sempre por perto",
+      "status": "identificado",
+      "nota": ""
+    },
+    "quem_somos": {
+      "valor": "Nuvem é um aplicativo para guardar e organizar as fotos da família. Juntamos em um só lugar as imagens espalhadas pelos celulares de todos, com segurança e sem complicação.",
+      "status": "identificado",
+      "nota": ""
+    },
+    "proposito": {
+      "valor": "Fazer com que nenhuma lembrança importante se perca, e que qualquer pessoa da família, de qualquer idade, consiga encontrar o que procura em segundos.",
+      "status": "identificado",
+      "nota": ""
+    },
+    "pilares": {
+      "valor": [
+        {
+          "titulo": "Simplicidade",
+          "descricao": "Poucos botões, caminhos óbvios, nada para aprender."
+        },
+        {
+          "titulo": "Confiança",
+          "descricao": "As fotos são da família e ficam protegidas."
+        },
+        {
+          "titulo": "Afeto",
+          "descricao": "Cada foto é uma memória, não um arquivo."
+        },
+        {
+          "titulo": "Leveza",
+          "descricao": "Visual limpo, cores claras, muito espaço."
+        }
+      ],
+      "status": "identificado",
+      "nota": ""
+    }
+  },
+  "logo": {
+    "principal": {
+      "arquivo": "assets/logo-original.svg",
+      "formato": "svg",
+      "largura": 360.0,
+      "altura": 100.0,
+      "proporcao": 3.6
+    },
+    "versoes": [
+      {
+        "id": "original",
+        "nome": "Versão completa",
+        "arquivo": "assets/logo-original.svg",
+        "fundo": "claro",
+        "status": "identificado",
+        "descricao": "O arquivo enviado."
+      },
+      {
+        "id": "negativa",
+        "nome": "Versão negativa",
+        "arquivo": "assets/logo-negativa.svg",
+        "fundo": "escuro",
+        "status": "atencao",
+        "descricao": "Toda em branco. Para fundos escuros, fotos e a cor principal.",
+        "nota": "O quadrado amarelo some dentro do círculo nesta versão. Um designer precisa redesenhá-la com o quadrado vazado."
+      },
+      {
+        "id": "mono",
+        "nome": "Versão uma cor",
+        "arquivo": "assets/logo-mono.svg",
+        "fundo": "claro",
+        "status": "atencao",
+        "descricao": "Toda em uma cor escura. Para impressão em uma cor, carimbos e documentos.",
+        "nota": "O quadrado amarelo some dentro do círculo nesta versão. Um designer precisa redesenhá-la com o quadrado vazado."
+      },
+      {
+        "id": "simbolo",
+        "nome": "Símbolo",
+        "arquivo": "assets/logo-simbolo.svg",
+        "fundo": "claro",
+        "status": "sugerido",
+        "descricao": "Só o desenho, sem o nome. Para avatar de rede social, favicon e ícone de app.",
+        "nota": "Recortado do SVG."
+      }
+    ],
+    "descricao": {
+      "valor": "Esta é a versão completa da marca. Use sempre que o espaço permitir: em capas, peças institucionais e na primeira impressão da marca para um novo público.",
+      "status": "sugerido",
+      "nota": ""
+    },
+    "usos_preferenciais": {
+      "valor": [
+        "Ícone do app",
+        "Loja de aplicativos",
+        "Site",
+        "Campanhas"
+      ],
+      "status": "identificado",
+      "nota": ""
+    },
+    "area_protecao": {
+      "valor": {
+        "fator": 0.25,
+        "regra": "Mantenha sempre uma área livre ao redor da logo equivalente a 1/4 da altura dela (representada como X). Nenhum elemento (texto, imagem, borda ou outra logo) deve invadir esta área."
+      },
+      "status": "sugerido",
+      "nota": ""
+    },
+    "tamanho_minimo": {
+      "valor": {
+        "impresso": "25 mm de largura",
+        "digital": "120 px de largura",
+        "atencao": "Em tamanhos muito reduzidos, prefira a versão mais simples da logo: os detalhes da versão completa podem sumir."
+      },
+      "status": "sugerido",
+      "nota": ""
+    },
+    "usos_incorretos": {
+      "valor": [
+        {
+          "efeito": "distorcer",
+          "titulo": "Não distorcer",
+          "descricao": "Não esticar, achatar ou deformar a logo."
+        },
+        {
+          "efeito": "rotacionar",
+          "titulo": "Não rotacionar",
+          "descricao": "Não inclinar nem girar a logo."
+        },
+        {
+          "efeito": "trocar_cores",
+          "titulo": "Não trocar cores",
+          "descricao": "Não alterar as cores oficiais."
+        },
+        {
+          "efeito": "sombra",
+          "titulo": "Não aplicar sombra",
+          "descricao": "Não adicionar sombras, brilhos ou efeitos extras."
+        },
+        {
+          "efeito": "fundo_conflitante",
+          "titulo": "Não usar em fundo conflitante",
+          "descricao": "Evitar fundos que reduzam o contraste e a leitura."
+        },
+        {
+          "efeito": "recortar",
+          "titulo": "Não recortar partes",
+          "descricao": "Não isolar elementos nem remover pedaços."
+        }
+      ],
+      "status": "sugerido",
+      "nota": ""
+    }
+  },
+  "cores": {
+    "principal": {
+      "hex": "#1A73E8",
+      "nome": "Azul Nuvem",
+      "descricao": "A cor que sustenta a marca. Ícone, botões principais e destaques.",
+      "pantone": null,
+      "status": "identificado"
+    },
+    "secundarias": [
+      {
+        "hex": "#F9AB00",
+        "nome": "Amarelo Sol",
+        "descricao": "",
+        "pantone": null,
+        "status": "identificado"
+      },
+      {
+        "hex": "#202124",
+        "nome": "Grafite",
+        "descricao": "",
+        "pantone": null,
+        "status": "identificado"
+      },
+      {
+        "hex": "#FFFFFF",
+        "nome": "Branco",
+        "descricao": "",
+        "pantone": null,
+        "status": "sugerido"
+      }
+    ],
+    "proporcao": {
+      "valor": [
+        {
+          "hex": "#FFFFFF",
+          "nome": "Branco",
+          "pct": 50
+        },
+        {
+          "hex": "#1A73E8",
+          "nome": "Azul Nuvem",
+          "pct": 30
+        },
+        {
+          "hex": "#202124",
+          "nome": "Grafite",
+          "pct": 14
+        },
+        {
+          "hex": "#F9AB00",
+          "nome": "Amarelo Sol",
+          "pct": 6
+        }
+      ],
+      "status": "sugerido",
+      "nota": ""
+    }
+  },
+  "tipografia": {
+    "logomarca": {
+      "valor": {
+        "familia": "Poppins",
+        "google_fonts": true,
+        "pesos": [
+          600,
+          700
+        ],
+        "descricao": "Fonte do nome no logo. Use também em títulos curtos e chamadas."
+      },
+      "status": "identificado",
+      "nota": "Declarada no SVG."
+    },
+    "texto": {
+      "valor": {
+        "familia": "Inter",
+        "google_fonts": true,
+        "pesos": [
+          300,
+          400,
+          600,
+          700,
+          900
+        ],
+        "descricao": "Fonte para textos no app, site e materiais. Muito legível em telas pequenas."
+      },
+      "status": "sugerido",
+      "nota": ""
+    }
+  },
+  "estilo_visual": {
+    "linguagem": {
+      "valor": "Formas geométricas simples (círculo e quadrado), cantos levemente arredondados, ícones de traço uniforme.",
+      "status": "sugerido",
+      "nota": ""
+    },
+    "composicao": {
+      "valor": "Muito espaço em branco, uma ideia por peça e fotos de família como protagonistas.",
+      "status": "sugerido",
+      "nota": ""
+    },
+    "tratamento_cor": {
+      "valor": "Fundo branco, azul para ação e destaque, amarelo só em pequenos toques de alegria.",
+      "status": "sugerido",
+      "nota": ""
+    },
+    "evitar": {
+      "valor": [
+        "Fundos escuros e pesados",
+        "Muitas cores na mesma peça",
+        "Fotos de banco de imagem artificiais",
+        "Textos longos sobre fotos"
+      ],
+      "status": "sugerido",
+      "nota": ""
+    }
+  },
+  "aplicacoes": {
+    "valor": [
+      {
+        "titulo": "Ícone do app",
+        "versao": "simbolo",
+        "descricao": "Símbolo sozinho, centralizado, sobre fundo branco."
+      },
+      {
+        "titulo": "Redes sociais",
+        "versao": "simbolo",
+        "descricao": "Símbolo no avatar. Posts com fotos de família e uma frase curta."
+      },
+      {
+        "titulo": "Site",
+        "versao": "original",
+        "descricao": "Logo no cabeçalho, sobre fundo branco, com respiro."
+      },
+      {
+        "titulo": "Campanhas",
+        "versao": "original",
+        "descricao": "Logo completa no fim da peça, depois da mensagem."
+      }
+    ],
+    "status": "sugerido",
+    "nota": ""
+  },
+  "voz": {
+    "atributos": {
+      "valor": [
+        {
+          "titulo": "Calorosa",
+          "descricao": "Fala como alguém da família."
+        },
+        {
+          "titulo": "Clara",
+          "descricao": "Frases curtas, sem termos técnicos."
+        },
+        {
+          "titulo": "Tranquila",
+          "descricao": "Passa segurança, nunca pressa."
+        },
+        {
+          "titulo": "Alegre",
+          "descricao": "Celebra cada lembrança guardada."
+        }
+      ],
+      "status": "identificado",
+      "nota": ""
+    },
+    "diga": {
+      "valor": [
+        "Suas fotos estão seguras.",
+        "Encontre aquela foto do aniversário em segundos.",
+        "Toda a família no mesmo álbum.",
+        "Pronto! Tudo guardado."
+      ],
+      "status": "identificado",
+      "nota": ""
+    },
+    "nao_diga": {
+      "valor": [
+        "Armazenamento em nuvem escalável",
+        "Faça upload dos seus arquivos",
+        "Erro 403: acesso negado",
+        "Últimas vagas! Assine já"
+      ],
+      "status": "identificado",
+      "nota": ""
+    }
+  },
+  "pendencias_extras": [
+    {
+      "secao": "Cores",
+      "item": "#1A73E8 e #1A74E9 quase iguais",
+      "tipo": "atencao",
+      "descricao": "O logo usa #1A73E8 e #1A74E9, que são praticamente a mesma cor.",
+      "como_resolver": "Confirme qual é a oficial e unifique."
+    }
+  ]
+}

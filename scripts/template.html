@@ -1,535 +1,413 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITULO__</title>
-<!-- Gerado por brand-kit-do-logo (skill de Cristiano Zannini, licença MIT). -->
+<!--__FONTES__-->
 <style>
+  @page { size: A4 landscape; margin: 0; }
   :root {
-    --page: #FAFAF9; --paper: #FFFFFF; --ink: #18181B; --ink-2: #52525B; --ink-3: #71717A;
-    --line: #E4E4E7; --line-2: #D4D4D8;
-    --s-ok: #166534; --s-ok-bg: #F0FDF4;
-    --s-sug: #1E40AF; --s-sug-bg: #EFF6FF;
-    --s-pen: #52525B; --s-pen-bg: #F4F4F5;
-    --s-att: #92400E; --s-att-bg: #FFFBEB;
-    --r: 10px;
-    --brand-heading: system-ui, sans-serif;
-    --brand-body: system-ui, sans-serif;
+    --tinta: #1A1A1A; --suave: #6B7280; --fraco: #9CA3AF; --linha: #E5E7EB; --palco: #F3F4F6;
+    --alerta: #E53935; --sug: #2563EB;
+    --f-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --f-logo: var(--f-texto);
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { margin: 0; background: var(--page); color: var(--ink);
-         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  img { max-width: 100%; display: block; }
-  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
-  a { color: inherit; }
-  button { font: inherit; cursor: pointer; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--f-texto); color: var(--tinta); background: #D9DCE1; font-size: 12.5px; line-height: 1.5; }
+  img { display: block; max-width: 100%; }
 
-  /* barra fixa */
-  .toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px;
-             padding: 12px 24px; background: rgba(250,250,249,.92); backdrop-filter: blur(8px);
-             border-bottom: 1px solid var(--line); }
-  .toolbar .who { display: flex; align-items: center; gap: 10px; font-weight: 600; min-width: 0; }
-  .toolbar .who img { height: 26px; width: auto; max-width: 90px; object-fit: contain; }
-  .toolbar .who span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .legend { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-  .btn-pdf { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0;
-             border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; }
-  .btn-pdf:hover { background: #000; }
-  .btn-pdf:focus-visible, .copy:focus-visible, nav a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+  /* ---------- barra de tela (não imprime) ---------- */
+  .barra { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px;
+    padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--linha); font-size: 13px; }
+  .barra .nome { font-weight: 700; margin-right: auto; }
+  .barra .cont { color: var(--suave); }
+  .barra button { font: 600 13px var(--f-texto); border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+  .btn-rev { background: #fff; border: 1px solid var(--linha); color: var(--tinta); }
+  .btn-pdf { background: var(--tinta); border: 1px solid var(--tinta); color: #fff; display: inline-flex; gap: 8px; align-items: center; }
+  .revisao { display: none; max-width: 297mm; margin: 16px auto 0; background: #fff; border-radius: 10px; padding: 20px 24px; }
+  .revisao.aberta { display: block; }
+  .revisao h3 { font-size: 15px; margin-bottom: 4px; }
+  .revisao > p { color: var(--suave); margin-bottom: 12px; }
+  .rev-item { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linha); }
+  .rev-item .tipo { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .rev-item .tipo.atencao { color: #B45309; } .rev-item .tipo.pendente { color: var(--suave); }
+  .rev-item b { display: block; }
+  .rev-item .como { color: var(--suave); }
 
-  .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px;
-            max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
-  nav { position: sticky; top: 84px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
-  nav a { padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--ink-2); font-size: 14px;
-          display: flex; justify-content: space-between; }
-  nav a:hover { background: var(--line); color: var(--ink); }
-  nav a .n { color: var(--s-att); font-size: 12px; font-weight: 600; }
-  main { min-width: 0; }
-
-  section { padding: 8px 0 48px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
-  section:last-of-type { border-bottom: 0; }
-  h2 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
-  h3 { font-size: 16px; margin: 32px 0 12px; }
-  .lead { color: var(--ink-2); margin: 0 0 24px; max-width: 64ch; }
-  .muted { color: var(--ink-3); }
-  .small { font-size: 13px; }
-
-  .grid { display: grid; gap: 16px; }
-  .g2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
-  .g3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  .g4 { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-  .card .body { padding: 14px 16px; }
-  .card .title { font-weight: 600; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  /* ---------- páginas ---------- */
+  .paginas { padding: 24px 0 60px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .page { width: 297mm; height: 210mm; background: #fff; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; padding: 9mm 18mm 8mm; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .ph, .pf { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--fraco); letter-spacing: .02em; }
+  .ph { text-transform: uppercase; padding-bottom: 7px; border-bottom: 1px solid var(--linha); }
+  .pf { padding-top: 9px; border-top: 1px solid var(--linha); margin-top: auto; }
+  .sh { display: flex; align-items: flex-end; gap: 6mm; margin: 4mm 0 12mm; }
+  .sh .num { font-weight: 900; font-size: 56px; line-height: .95; color: var(--marca-tinta);
+    padding-bottom: 2px; border-bottom: 3px solid var(--sublinhado); letter-spacing: -.02em; }
+  .sh h2 { font-size: 28px; font-weight: 800; line-height: 1.05; }
+  .sh p { color: var(--fraco); font-size: 13px; }
+  .conteudo { flex: 1; min-height: 0; }
+  .rot { font-size: 15px; font-weight: 800; text-transform: uppercase; color: var(--marca-tinta); margin: 0 0 6px; letter-spacing: .01em; }
+  .rot.alerta { color: var(--alerta); }
+  .bloco { margin-bottom: 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; }
+  .palco { background: var(--palco); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .palco img { object-fit: contain; }
+  ul.pontos { list-style: none; }
+  ul.pontos li { padding-left: 14px; position: relative; margin-bottom: 4px; }
+  ul.pontos li::before { content: "•"; position: absolute; left: 0; color: var(--tinta); }
+  ul.pontos.alerta li::before { color: var(--alerta); }
 
   /* status */
-  .b { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
-       font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
-  .b[data-s="identificado"] { color: var(--s-ok); background: var(--s-ok-bg); border-color: #BBF7D0; }
-  .b[data-s="sugerido"] { color: var(--s-sug); background: var(--s-sug-bg); border-color: #BFDBFE; }
-  .b[data-s="pendente"] { color: var(--s-pen); background: var(--s-pen-bg); border-color: var(--line-2); border-style: dashed; }
-  .b[data-s="atencao"] { color: var(--s-att); background: var(--s-att-bg); border-color: #FDE68A; }
+  .pend { border: 1.5px dashed var(--fraco); border-radius: 10px; padding: 10px 12px; color: var(--suave);
+    background: repeating-linear-gradient(135deg, #fff, #fff 8px, #F9FAFB 8px, #F9FAFB 16px); font-size: 11.5px; }
+  .pend b { color: var(--tinta); display: block; font-size: 12px; }
+  .sug { display: inline-block; vertical-align: middle; font: 600 9.5px var(--f-texto); color: var(--sug); background: #EFF6FF;
+    border: 1px solid #BFDBFE; border-radius: 99px; padding: 1px 7px; margin-left: 6px; text-transform: none; letter-spacing: 0; }
+  .sug.at { color: #B45309; background: #FFFBEB; border-color: #FDE68A; }
 
-  .gap { border: 1.5px dashed var(--line-2); border-radius: var(--r); padding: 16px; background:
-         repeating-linear-gradient(-45deg, transparent 0 10px, rgba(0,0,0,.018) 10px 20px); }
-  .gap.att { border-color: #F59E0B; background: var(--s-att-bg); }
-  .gap .t { font-weight: 600; display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
-  .gap p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; }
-  .gap .fix { color: var(--ink); }
+  /* capa e contracapa */
+  .capa { padding: 0; align-items: center; justify-content: center; text-align: center; }
+  .capa .logo-capa { max-height: 92mm; max-width: 150mm; width: auto; margin: 0 auto; }
+  .capa .logo-capa.placa { border-radius: 14px; }
+  .capa .div { width: 40mm; height: 1px; background: currentColor; opacity: .5; margin: 12mm auto 7mm; }
+  .capa h1 { font-size: 21px; font-weight: 700; letter-spacing: .02em; }
+  .capa .meta { font-size: 12px; opacity: .7; margin-top: 8px; }
+  .contra .tag { font-family: var(--f-logo); font-size: 40px; font-weight: 800; line-height: 1.1; margin-top: 16mm; }
+  .contra .div { margin: 8mm auto 6mm; }
+  .contra p { font-size: 14px; line-height: 1.9; }
+  .contra .rodape { position: absolute; bottom: 12mm; left: 0; right: 0; font-size: 10.5px; opacity: .6; }
 
-  /* visão geral */
-  .cover { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
-  .cover .logo-box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r);
-                     display: grid; place-items: center; padding: 48px; min-height: 280px; }
-  .cover .logo-box img { max-height: 170px; width: auto; object-fit: contain; }
-  .health { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
-  .health .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0;
-                 border-bottom: 1px solid var(--line); }
-  .health .row:last-child { border-bottom: 0; }
-  .health .num { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .todo { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; }
-  .todo .it { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 12px 14px;
-              background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
-  .todo .it .where { font-size: 12px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-top: 3px; }
-  .todo .it b { display: block; }
-  .todo .it span { color: var(--ink-2); font-size: 14px; }
+  /* sumário */
+  .sumario { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20mm; grid-auto-flow: column; grid-template-rows: repeat(6, auto); }
+  .sumario div { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; font-size: 14px; }
+  .sumario .n { font-weight: 800; color: var(--marca-tinta); width: 44px; }
+  .sumario .pt { flex: 1; border-bottom: 1.5px dotted var(--linha); transform: translateY(-4px); }
+  .sumario .p { font-weight: 800; color: var(--marca-tinta); }
 
-  /* logo */
-  .stage { height: 170px; display: grid; place-items: center; padding: 24px; }
-  .stage img { max-height: 100%; width: auto; object-fit: contain; }
-  .dl { font-size: 13px; color: var(--ink-2); }
-  .clear-demo { display: inline-block; position: relative; border: 1.5px dashed #F472B6; background: var(--paper); }
-  .clear-demo img { height: 110px; width: auto; outline: 1px solid rgba(244,114,182,.5); }
-  .clear-demo .x { position: absolute; font: 600 12px ui-monospace, monospace; color: #DB2777; }
-  .dont { position: relative; }
-  .dont .stage { height: 130px; overflow: hidden; }
-  .dont .stage img { max-height: 60px; }
-  .dont .no { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%;
-              background: #DC2626; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-  .busy { background: repeating-linear-gradient(45deg, #fca5a5 0 12px, #93c5fd 12px 24px, #fde68a 24px 36px); }
+  /* a marca */
+  .pilar { display: grid; grid-template-columns: 9px 1fr; gap: 8px; margin-bottom: 11px; }
+  .pilar i { width: 8px; height: 8px; border-radius: 2px; margin-top: 7px; }
+  .pilar b { text-transform: uppercase; font-size: 13.5px; font-weight: 800; display: block; }
+  .tagline { font-family: var(--f-logo); font-size: 30px; font-weight: 800; line-height: 1.15; }
+
+  /* logo principal */
+  .chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 6px; }
+  .chip { font-size: 10.5px; font-weight: 800; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; }
+
+  /* versões */
+  .versoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; height: 112mm; }
+  .versao { background: var(--palco); border-radius: 12px; display: flex; flex-direction: column; padding: 0 0 16px; overflow: hidden; }
+  .versao .vp { flex: 1; display: flex; align-items: center; justify-content: center; padding: 14mm; min-height: 0; }
+  .versao .vp img { max-height: 100%; object-fit: contain; }
+  .versao h5 { font-size: 13.5px; font-weight: 800; text-transform: uppercase; color: var(--marca-tinta); padding: 0 22px; }
+  .versao p { padding: 2px 22px 0; font-size: 11.5px; }
+  .versao .pend { margin: 10mm 10mm 14px; flex: 1; }
+
+  /* proteção */
+  .protecao { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10mm; }
+  .frame { position: relative; border: 1.5px dashed var(--alerta); }
+  .xmark { position: absolute; bottom: 100%; left: 0; margin-bottom: 5mm; font-weight: 800; color: var(--marca-tinta); text-align: center; line-height: 1.2; }
+  .xmark::after { content: ""; display: block; height: 6px; border: 2px solid var(--marca-tinta); border-top: 0; }
+
+  /* usos incorretos */
+  .erros { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6mm; height: 122mm; }
+  .erro { background: var(--palco); border-radius: 12px; position: relative; display: flex; flex-direction: column; padding-bottom: 12px; overflow: hidden; }
+  .erro .ep { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 7mm 18mm 2mm; }
+  .erro .ep .fundo { padding: 5mm 7mm; border-radius: 2px; }
+  .erro .ep .fundo img { width: 40mm; max-width: 40mm; height: auto; max-height: 20mm; }
+  .erro img { max-height: 24mm; max-width: 52mm; object-fit: contain; }
+  .erro svg { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; }
+  .erro h5 { color: var(--alerta); font-size: 13px; font-weight: 800; padding: 0 20px; }
+  .erro p { padding: 0 20px; font-size: 11px; }
 
   /* cores */
-  .sw { height: 110px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 600; }
-  .kv { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; font-size: 13px; }
-  .kv dt { color: var(--ink-3); }
-  .kv dd { margin: 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .copy { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 1px 6px;
-          font-size: 12px; color: var(--ink-2); }
-  .copy:hover { border-color: var(--ink-3); color: var(--ink); }
-  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .mode { border-radius: var(--r); padding: 18px; border: 1px solid var(--line); }
-  .mode h4 { margin: 0 0 12px; font-size: 14px; }
-  .tok { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-bottom: 14px; }
-  .tok div { font-size: 11px; line-height: 1.3; }
-  .tok i { display: block; height: 40px; border-radius: 6px; margin-bottom: 4px; border: 1px solid rgba(128,128,128,.25); }
-  .tok .g { grid-column: 1 / -1; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin-top: 4px; }
-  table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: 14px; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
-  th { font-size: 12px; color: var(--ink-3); font-weight: 600; background: var(--page); }
-  tr:last-child td { border-bottom: 0; }
-  .aa { display: inline-grid; place-items: center; width: 52px; height: 30px; border-radius: 6px; font-weight: 700; border: 1px solid rgba(128,128,128,.25); }
-  .ok { color: var(--s-ok); font-weight: 600; } .no-ok { color: #B91C1C; font-weight: 700; }
+  .cores { display: grid; grid-template-columns: 1fr 2.3fr; gap: 8mm; }
+  .cor-princ { border-radius: 12px; padding: 22px 30px; display: flex; flex-direction: column; }
+  .cor-princ h4 { font-size: 22px; font-weight: 800; text-transform: uppercase; line-height: 1.35; }
+  .cor-princ .desc { font-size: 12px; opacity: .9; margin-top: 8px; max-width: 60mm; }
+  .cor-princ .cods { margin-top: auto; font-size: 12px; line-height: 1.95; }
+  .cor-princ .cods b { font-size: 14px; }
+  .secs { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 6mm; }
+  .secs.c4 { grid-template-columns: repeat(4, 1fr); }
+  .cor-sec { border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 10.5px; line-height: 1.45; }
+  .cor-sec.borda { border: 1px solid var(--linha); }
+  .cor-sec h5 { font-size: 13.5px; font-weight: 800; text-transform: uppercase; margin-bottom: 2px; }
+  .barra-prop { display: flex; height: 22px; margin-top: 4px; outline: 1px solid var(--linha); }
+  .legenda { font-size: 10.5px; color: var(--fraco); margin-top: 4px; }
 
   /* tipografia */
-  .type-sample { padding: 24px; }
-  .type-sample .big { font-size: 44px; line-height: 1.05; margin: 8px 0; }
-  .scale-row { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-  .scale-row:last-child { border-bottom: 0; }
+  .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; height: 122mm; }
+  .tipo { background: var(--palco); border-radius: 12px; padding: 24px 30px; display: flex; flex-direction: column; overflow: hidden; }
+  .tipo .lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 14px; }
+  .tipo .fam { font-size: 34px; font-weight: 800; line-height: 1.15; }
+  .tipo .fam.logo { font-family: var(--f-logo); font-size: 28px; text-transform: uppercase; }
+  .tipo .d { font-size: 11.5px; margin: 6px 0 0; max-width: 115mm; }
+  .tipo .alfa { font-family: var(--f-logo); font-size: 30px; line-height: 1.6; color: var(--marca-tinta); margin-top: auto; }
+  .tipo .tg { font-family: var(--f-logo); font-size: 20px; margin-top: 12px; }
+  .pesos { margin-top: auto; }
+  .pesos div { line-height: 1.3; }
 
-  /* aplicações (usam os tokens da marca) */
-  .t-light, .t-dark { background: var(--background); color: var(--foreground); }
-  .app-btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px;
-             border-radius: var(--radius); font: 600 14px var(--brand-body); border: 1px solid transparent; }
-  .app-btn.p { background: var(--primary); color: var(--primary-foreground); }
-  .app-btn.s { background: var(--secondary); color: var(--secondary-foreground); }
-  .app-btn.o { background: transparent; color: var(--foreground); border-color: var(--border); }
-  .app-btn.d { background: var(--destructive); color: #fff; }
-  .app-input { height: 38px; border-radius: var(--radius); border: 1px solid var(--input); background: var(--background);
-               padding: 0 12px; display: flex; align-items: center; color: var(--muted-foreground); font: 14px var(--brand-body); min-width: 200px; }
-  .app-card { background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.4); padding: 18px; }
-  .tab { display: flex; align-items: flex-end; gap: 0; background: #DEE1E6; padding: 8px 8px 0; border-radius: 10px 10px 0 0; }
-  .tab .t { background: #fff; border-radius: 8px 8px 0 0; padding: 8px 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; width: 240px; }
-  .tab .t img { width: 16px; height: 16px; object-fit: contain; }
-  .site-head { display: flex; align-items: center; gap: 24px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
-  .site-head img { height: 30px; width: auto; }
-  .site-head .links { display: flex; gap: 18px; font: 14px var(--brand-body); color: var(--muted-foreground); margin-left: auto; }
-  .post { aspect-ratio: 1; background: var(--primary); color: var(--primary-foreground); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
-  .post img { height: 34px; width: auto; align-self: flex-start; }
-  .post h4 { font: 700 30px/1.1 var(--brand-heading); margin: 0; }
-  .bcard { aspect-ratio: 85 / 55; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.2); }
-  .bcard img { height: 32px; width: auto; align-self: flex-start; }
-  .bcard .nm { font: 700 16px var(--brand-heading); }
-  .bcard .rl { font: 13px var(--brand-body); opacity: .75; }
-  .sig { display: flex; gap: 14px; align-items: center; padding: 18px; font: 14px var(--brand-body); }
-  .sig img { height: 40px; width: auto; padding-right: 14px; border-right: 2px solid var(--primary); }
+  /* aplicações */
+  .apls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; height: 122mm; }
+  .apl { border-radius: 12px; overflow: hidden; background: var(--palco); display: flex; flex-direction: column; }
+  .apl .cab { font-size: 11.5px; font-weight: 800; text-transform: uppercase; padding: 9px 20px; }
+  .apl .ap { height: 48mm; display: flex; align-items: center; justify-content: center; padding: 8mm 10mm; }
+  .apl .ap img { max-height: 100%; object-fit: contain; }
+  .apl p { padding: 0 20px 16px; font-size: 11px; margin-top: auto; }
 
-  pre { background: #0F0F10; color: #E4E4E7; padding: 16px; border-radius: var(--r); overflow: auto; max-height: 360px; font-size: 12px; line-height: 1.5; }
-  footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; color: var(--ink-3); font-size: 13px; }
+  /* voz */
+  .attrs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-bottom: 12mm; }
+  .attr { border-radius: 12px; padding: 16px 22px 20px; min-height: 30mm; }
+  .attr h5 { font-size: 17px; font-weight: 800; text-transform: uppercase; }
+  .attr p { font-size: 11.5px; opacity: .92; }
+  .falas { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .falas .t { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #fff; padding: 5px 15px; border-radius: 4px; margin-bottom: 6px; }
+  .falas li { list-style: none; padding: 4px 0 4px 30px; font-size: 13px; }
 
-  @media (max-width: 960px) {
-    .layout { grid-template-columns: 1fr; }
-    nav { display: none; }
-    .cover, .modes { grid-template-columns: 1fr; }
-    .legend { display: none; }
-  }
-
-  /* impressão / PDF */
-  @page { size: A4; margin: 14mm 12mm; }
   @media print {
-    html, body { background: #fff; font-size: 12.5px; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .toolbar, nav, .copy, .no-print { display: none !important; }
-    .layout { display: block; padding: 0; max-width: none; }
-    section { break-before: page; border: 0; margin: 0; padding: 0; }
-    section:first-of-type { break-before: auto; }
-    .card, .gap, .todo .it, tr, .mode, .scale-row, .clear-demo, .bcard, .post { break-inside: avoid; }
-    h2, h3 { break-after: avoid; }
-    .print-head { display: flex !important; }
-    pre { max-height: none; white-space: pre-wrap; }
-    main { padding: 0 2px; }
-    .post { max-width: 360px; }
-    .bcard { max-width: 420px; }
+    body { background: #fff; }
+    .no-print, .barra, .revisao { display: none !important; }
+    .paginas { padding: 0; gap: 0; display: block; }
+    .page { box-shadow: none; break-after: page; page-break-after: always; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
   }
-  .print-head { display: none; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ink-3); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 18px; }
 </style>
 </head>
 <body>
-<div class="toolbar">
-  <div class="who" id="who"></div>
-  <div class="legend" id="legend" aria-label="Legenda de status"></div>
-  <button class="btn-pdf" id="pdf" type="button" title="Abre a janela de impressão: escolha &quot;Salvar como PDF&quot; como destino">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+<div class="barra no-print">
+  <span class="nome" id="b-nome"></span>
+  <span class="cont" id="b-cont"></span>
+  <button class="btn-rev" id="b-rev" type="button">Revisão</button>
+  <button class="btn-pdf" type="button" onclick="window.print()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     Exportar PDF
   </button>
 </div>
-<div class="layout">
-  <nav id="nav" aria-label="Seções"></nav>
-  <main id="main"></main>
-</div>
-<footer id="foot"></footer>
+<div class="revisao no-print" id="revisao"></div>
+<div class="paginas" id="paginas"></div>
 
 <script>
-const BRAND = /*__BRAND_DATA__*/null;
+const B = /*__BRAND_DATA__*/null;
+const D = B._derivado;
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const file = (p) => (p && B._arquivos[p]) || p || "";
+const ok = (it) => it && it.status !== "pendente" && it.valor != null && it.valor !== "" && !(Array.isArray(it.valor) && !it.valor.length);
+const sug = (it) => !it ? "" : it.status === "sugerido" ? `<span class="sug no-print">sugestão</span>`
+  : it.status === "atencao" ? `<span class="sug at no-print">atenção: veja a revisão</span>` : "";
+const pend = (titulo, it) => `<div class="pend"><b>A definir: ${esc(titulo)}</b>${esc((it && it.nota) || "")}</div>`;
+const para = (txt) => esc(txt).split(/\n+/).map((l) => `<p>${l}</p>`).join("");
+const campo = (rot, it, render, cls) => `<div class="bloco"><div class="rot ${cls || ""}">${esc(rot)}${sug(it)}</div>${ok(it) ? (render ? render(it.valor) : para(it.valor)) : pend(rot.toLowerCase(), it)}</div>`;
+const acento = (i) => D.acentos[i % D.acentos.length];
+const versao = (id) => B.logo.versoes.find((v) => v.id === id && v.arquivo && v.status !== "pendente") || B.logo.versoes[0];
 
-const STATUS = {
-  identificado: { s: "✓", t: "Identificado", d: "Veio do logo" },
-  sugerido: { s: "◆", t: "Sugerido", d: "Proposta para aprovar" },
-  pendente: { s: "○", t: "Pendente", d: "Falta informação" },
-  atencao: { s: "!", t: "Atenção", d: "Inconsistência" },
-};
-const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const badge = (s) => `<span class="b" data-s="${s}" title="${STATUS[s].d}">${STATUS[s].s} ${STATUS[s].t}</span>`;
-const file = (path) => (path && BRAND._arquivos[path]) || "";
-const copyBtn = (text, label) => `<button class="copy" type="button" data-copy="${esc(text)}" aria-label="Copiar ${esc(label || text)}">copiar</button>`;
-const fmt = (v) => {
-  if (v == null) return "";
-  if (Array.isArray(v)) return v.map((x) => typeof x === "object" ? Object.values(x).join(" ") : x).join(", ");
-  if (typeof v === "object") return Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(" · ");
-  return v;
-};
-function gapBox(title, it, fix) {
-  const cls = it.status === "atencao" ? "gap att" : "gap";
-  return `<div class="${cls}"><div class="t">${badge(it.status)} ${esc(title)}</div>
-    ${it.nota ? `<p>${esc(it.nota)}</p>` : ""}${fix ? `<p class="fix"><b>Como resolver:</b> ${esc(fix)}</p>` : ""}</div>`;
-}
-function field(title, it, render) {
-  if (it.status === "pendente" || it.valor == null) return gapBox(title, it);
-  return `<div class="card"><div class="body"><div class="title">${esc(title)} ${badge(it.status)}</div>
-    <div style="margin-top:8px">${render ? render(it.valor) : esc(fmt(it.valor))}</div>
-    ${it.nota ? `<p class="small muted" style="margin:8px 0 0">${esc(it.nota)}</p>` : ""}</div></div>`;
-}
-const cssVars = (obj, extra = {}) => Object.entries({ ...obj, ...extra }).map(([k, v]) => `--${k}:${v}`).join(";");
+document.documentElement.style.setProperty("--marca-tinta", D.marca_tinta);
+document.documentElement.style.setProperty("--sublinhado", D.sublinhado);
+if (D.fonte_texto) document.documentElement.style.setProperty("--f-texto", `"${D.fonte_texto}", system-ui, sans-serif`);
+if (D.fonte_logo) document.documentElement.style.setProperty("--f-logo", `"${D.fonte_logo}", var(--f-texto)`);
 
-// ------------------------------------------------------------ fontes da marca
-function loadFonts() {
-  const t = BRAND.tipografia;
-  const fams = [];
-  for (const k of ["titulos", "texto"]) {
-    const v = t[k].valor;
-    if (v && v.familia) {
-      const stack = `"${v.familia}", system-ui, sans-serif`;
-      document.documentElement.style.setProperty(k === "titulos" ? "--brand-heading" : "--brand-body", stack);
-      if (v.google_fonts) fams.push(`family=${encodeURIComponent(v.familia).replace(/%20/g, "+")}:wght@${(v.pesos || [400, 700]).join(";")}`);
+const NOME = B.marca.nome;
+const TAG = ok(B.marca.tagline) ? B.marca.tagline.valor : "";
+const SECOES = [
+  ["Sumário", "O que você encontra neste manual"],
+  ["A Marca", "Essência, propósito e personalidade"],
+  ["Logo Principal", "Aplicação preferencial em todos os contextos"],
+  ["Versões da Logo", "Variações aprovadas para uso conforme o contexto"],
+  ["Área de Proteção", "Espaço livre mínimo ao redor da logo"],
+  ["Usos Incorretos", "O que NUNCA fazer com a marca"],
+  ["Paleta de Cores", "Cores oficiais e códigos para reprodução"],
+  ["Tipografia", "Fontes oficiais e hierarquia tipográfica"],
+  ["Estilo Visual", "Direção criativa e linguagem gráfica"],
+  ["Aplicações", "Onde a marca aparece no dia a dia"],
+  ["Voz e Tom", "Como a marca fala"],
+];
+const TOTAL = SECOES.length + 2;
+const pad = (n) => String(n).padStart(2, "0");
+const NOMES_PESO = { 100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black" };
+
+function pagina(i, corpo) {
+  const [titulo, sub] = SECOES[i];
+  return `<section class="page" id="s${pad(i + 1)}">
+    <header class="ph"><span>Manual de marca · ${esc(NOME)}</span><span>${esc(titulo)}</span></header>
+    <div class="sh"><div class="num">${pad(i + 1)}</div><div><h2>${esc(titulo)}</h2><p>${esc(sub)}</p></div></div>
+    <div class="conteudo">${corpo}</div>
+    <footer class="pf"><span>© ${esc(NOME)}${TAG ? " · " + esc(TAG) : ""}</span><span>${pad(i + 2)} / ${pad(TOTAL)}</span></footer>
+  </section>`;
+}
+
+function logoCapa(maxH) {
+  const v = versao(B.capa.logo || "original");
+  const placa = v.id === "original" && D.original_com_fundo;
+  return `<img class="logo-capa ${placa ? "placa" : ""}" src="${file(v.arquivo)}" alt="${esc(NOME)}"${maxH ? ` style="max-height:${maxH}"` : ""}>`;
+}
+
+function capa() {
+  return `<section class="page capa" style="background:${B.capa.fundo};color:${D.capa_texto}">
+    ${logoCapa()}
+    <div class="div"></div>
+    <h1>MANUAL DE MARCA</h1>
+    <div class="meta">Versão ${esc(B.documento.versao)} · ${esc(B.documento.tipo)} · ${esc(B.documento.ano)}</div>
+  </section>`;
+}
+
+function contracapa() {
+  return `<section class="page capa contra" style="background:${B.capa.fundo};color:${D.capa_texto}">
+    ${logoCapa(TAG ? "46mm" : "70mm")}
+    ${TAG ? `<div class="tag">${esc(TAG)}</div>` : ""}
+    <div class="div"></div>
+    <p>Este manual é a bússola visual da marca ${esc(NOME)}.<br>${esc(B.documento.contato)}</p>
+    <div class="rodape">Manual de Marca · Versão ${esc(B.documento.versao)} · ${esc(B.documento.tipo)} · ${esc(NOME)} · ${esc(B.documento.ano)}</div>
+  </section>`;
+}
+
+function sumario() {
+  return pagina(0, `<div class="sumario">${SECOES.map(([t], i) =>
+    `<div><span class="n">${pad(i + 1)}</span><span>${esc(t)}</span><span class="pt"></span><span class="p">${i + 2}</span></div>`).join("")}</div>`);
+}
+
+function aMarca() {
+  const M = B.marca;
+  const esq = campo("Quem somos", M.quem_somos) + campo("Propósito", M.proposito) +
+    campo("Tagline oficial", M.tagline, (v) => `<div class="tagline" style="color:${D.tagline_cor}">${esc(v)}</div>`);
+  const dir = campo("Pilares da marca", M.pilares, (v) => v.map((p, i) =>
+    `<div class="pilar"><i style="background:${acento(i)}"></i><div><b>${esc(p.titulo)}</b>${esc(p.descricao)}</div></div>`).join(""));
+  return pagina(1, `<div class="cols"><div>${esq}</div><div>${dir}</div></div>`);
+}
+
+function logoPrincipal() {
+  const L = B.logo;
+  return pagina(2, `<div class="cols" style="grid-template-columns:1.6fr 1fr;gap:8mm">
+    <div class="palco" style="height:116mm;padding:14mm"><img src="${file(L.versoes[0].arquivo)}" alt="Logo principal" style="max-height:88mm"></div>
+    <div>${campo("Assinatura oficial", L.descricao)}
+      ${campo("Usos preferenciais", L.usos_preferenciais, (v) => `<div class="chips">${v.map((u, i) => {
+        const c = acento(i); return `<span class="chip" style="background:${c};color:${D.texto_sobre[c]}">${esc(u)}</span>`;
+      }).join("")}</div>`)}</div></div>`);
+}
+
+function versoes() {
+  const cards = B.logo.versoes.filter((v) => v.id !== "original").slice(0, 3).map((v) => {
+    if (!v.arquivo || v.status === "pendente") {
+      return `<div class="versao"><div class="pend"><b>A definir</b>${esc(v.nota || "")}</div><h5>${esc(v.nome)}</h5><p>${esc(v.descricao || "")}</p></div>`;
     }
-  }
-  if (!t.texto.valor && t.titulos.valor) document.documentElement.style.setProperty("--brand-body", getComputedStyle(document.documentElement).getPropertyValue("--brand-heading"));
-  if (fams.length) {
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = `https://fonts.googleapis.com/css2?${fams.join("&")}&display=swap`;
-    document.head.appendChild(l);
-  }
-}
-
-// ------------------------------------------------------------ contagem de status
-function allItems() {
-  const out = [];
-  const walk = (o) => {
-    if (!o || typeof o !== "object") return;
-    if (Array.isArray(o)) return o.forEach(walk);
-    if (typeof o.status === "string" && STATUS[o.status] && ("valor" in o || "arquivo" in o || "hex" in o)) out.push(o.status);
-    for (const [k, v] of Object.entries(o)) if (!k.startsWith("_") && k !== "pendencias" && k !== "pendencias_extras") walk(v);
-  };
-  walk({ marca: BRAND.marca, logo: BRAND.logo, cores: BRAND.cores, tipografia: BRAND.tipografia, forma: BRAND.forma, voz: BRAND.voz, imagens: BRAND.imagens });
-  out.push(BRAND.tokens.status);
-  const n = { identificado: 0, sugerido: 0, pendente: 0, atencao: 0 };
-  out.forEach((s) => { if (s === "identificado" || s === "sugerido") n[s]++; });
-  // pendente e atenção vêm da lista consolidada, para o número bater com "O que falta"
-  for (const p of BRAND.pendencias) n[p.tipo]++;
-  return n;
-}
-const countFor = (secao) => BRAND.pendencias.filter((p) => p.secao === secao).length;
-
-// ------------------------------------------------------------ seções
-const original = () => BRAND.logo.versoes.find((v) => v.id === "original");
-const versao = (id) => BRAND.logo.versoes.find((v) => v.id === id && v.arquivo);
-
-function secVisao() {
-  const n = allItems();
-  const pend = BRAND.pendencias;
-  return `<section id="visao">
-    <div class="print-head"><span>${esc(BRAND.marca.nome)} · Brand kit</span><span>${esc(BRAND.gerado_em)}</span></div>
-    <div class="cover">
-      <div class="logo-box"><img src="${file(original().arquivo)}" alt="Logo ${esc(BRAND.marca.nome)}"></div>
-      <div class="health">
-        <h2 style="font-size:28px">${esc(BRAND.marca.nome)}</h2>
-        <p class="muted small" style="margin:0 0 12px">Brand kit montado a partir do logo · ${esc(BRAND.gerado_em)}</p>
-        ${["identificado", "sugerido", "pendente", "atencao"].map((s) => `<div class="row">${badge(s)}<span class="num">${n[s]}</span></div>`).join("")}
-        <p class="small muted" style="margin:12px 0 0">Os itens sugeridos precisam da sua aprovação; os pendentes, de informação que um logo não traz; os de atenção, de correção.</p>
-      </div>
-    </div>
-    <h3>O que falta para o kit ficar completo (${pend.length})</h3>
-    ${pend.length ? `<div class="todo">${pend.map((p) => `<div class="it"><div class="where">${esc(p.secao)}</div><div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px">${badge(p.tipo)} <b style="display:inline">${esc(p.item)}</b></div>
-      <span>${esc(p.descricao)}</span>${p.como_resolver ? `<span style="display:block;color:var(--ink)"><b>Como resolver:</b> ${esc(p.como_resolver)}</span>` : ""}
-    </div></div>`).join("")}</div>` : `<p class="muted">Nada pendente.</p>`}
-  </section>`;
-}
-
-function secLogo() {
-  const L = BRAND.logo, tk = BRAND.tokens;
-  const bg = (f) => (f === "escuro" ? tk.dark.background : tk.light.background);
-  const vers = L.versoes.map((v) => v.arquivo
-    ? `<div class="card"><div class="stage" style="background:${bg(v.fundo)}"><img src="${file(v.arquivo)}" alt="Logo, versão ${esc(v.nome)}"></div>
-       <div class="body"><div class="title">${esc(v.nome)} ${badge(v.status)}</div>
-       <p class="small muted" style="margin:6px 0 8px">${esc(v.nota)}</p>
-       <a class="dl no-print" href="${file(v.arquivo)}" download="${esc(v.arquivo.split("/").pop())}">Baixar ${esc(v.arquivo.split(".").pop().toUpperCase())}</a></div></div>`
-    : gapBox(`Versão ${v.nome}`, { status: v.status, nota: v.nota })).join("");
-  const o = original();
-  const ratio = L.original.proporcao || 1;
-  const h = 110, pad = Math.round(h * 0.25);
-  const neg = versao("negativa");
-  const simb = L.simbolo;
-  const dontImg = file(o.arquivo);
-  const donts = [
-    ["Distorcer", `<img src="${dontImg}" alt="" style="transform:scaleX(1.6) scaleY(.75)">`, ""],
-    ["Girar ou inclinar", `<img src="${dontImg}" alt="" style="transform:rotate(-14deg)">`, ""],
-    ["Trocar as cores", `<img src="${dontImg}" alt="" style="filter:hue-rotate(140deg) saturate(1.6)">`, ""],
-    ["Sombra, brilho ou contorno", `<img src="${dontImg}" alt="" style="filter:drop-shadow(0 0 6px #ff00aa) drop-shadow(4px 4px 0 #000)">`, ""],
-    ["Fundo que tira a leitura", `<img src="${dontImg}" alt="">`, "busy"],
-  ];
-  return `<section id="logo"><h2>Logo</h2>
-    <p class="lead">As versões do logo e as regras de uso. As versões além da original foram geradas automaticamente a partir do arquivo enviado.</p>
-    <h3>Versões</h3><div class="grid g3">${vers}</div>
-    <h3>Área de proteção e tamanho mínimo</h3>
-    <div class="grid g2">
-      <div class="card"><div class="stage" style="height:auto;padding:28px">
-        <div class="clear-demo" style="padding:${pad}px"><img src="${file(o.arquivo)}" alt="Logo com área de proteção">
-          <span class="x" style="top:4px;left:50%;transform:translateX(-50%)">x</span><span class="x" style="left:6px;top:50%;transform:translateY(-50%)">x</span></div>
-        </div><div class="body"><div class="title">Área de proteção ${badge(L.area_protecao.status)}</div>
-        <p class="small" style="margin:6px 0 0">${esc(fmt(L.area_protecao.valor))}. <span class="muted">x = 25% da altura do logo.</span></p></div></div>
-      ${field("Tamanho mínimo", L.tamanho_minimo, (v) => `<div style="display:flex;align-items:flex-end;gap:18px;margin:6px 0 10px">
-          <img src="${file(o.arquivo)}" alt="Logo no tamanho mínimo" style="${ratio >= 2 ? "width:120px" : "height:32px"};height:auto;width:${ratio >= 2 ? "120px" : "auto"};max-height:${ratio >= 2 ? "none" : "32px"}">
-        </div><div class="small">Tela: <b>${esc(v.digital)}</b> · Impresso: <b>${esc(v.impresso)}</b></div>`)}
-    </div>
-    <h3>Símbolo e favicon</h3>
-    ${simb.valor && file(simb.valor)
-      ? `<div class="grid g4"><div class="card"><div class="stage"><img src="${file(simb.valor)}" alt="Símbolo"></div><div class="body"><div class="title">Símbolo ${badge(simb.status)}</div><p class="small muted" style="margin:6px 0 0">${esc(simb.nota)}</p></div></div>
-         <div class="card"><div class="stage" style="gap:16px;display:flex;align-items:center;justify-content:center"><img src="${file(simb.valor)}" alt="" style="width:32px;height:32px"><img src="${file(simb.valor)}" alt="" style="width:16px;height:16px"></div><div class="body"><div class="title">32px e 16px</div></div></div></div>`
-      : gapBox("Símbolo para favicon e avatar", simb, "Se o logo tem um símbolo separável, recorte-o em SVG quadrado. Se não, use a inicial do nome na cor principal.")}
-    <h3>Usos proibidos</h3>
-    <div class="grid g4">${donts.map(([t, img, cls]) => `<div class="card dont"><div class="stage ${cls}">${img}</div><span class="no" aria-hidden="true">✕</span><div class="body small"><b>${esc(t)}</b></div></div>`).join("")}</div>
-    <div style="margin-top:12px">${field("Regras", L.usos_proibidos, (v) => `<ul style="margin:0;padding-left:18px">${v.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`)}</div>
-  </section>`;
-}
-
-function secCores() {
-  const C = BRAND.cores, tk = BRAND.tokens, hx = BRAND.tokens_hex;
-  const logoCards = C.logo.map((c) => {
-    const L = parseFloat(c.oklch.slice(6));
-    const fg = L > 0.62 ? "#111" : "#fff";
-    return `<div class="card"><div class="sw" style="background:${c.hex};color:${fg}">${esc(c.hex)}</div><div class="body">
-      <div class="title" style="margin-bottom:8px"><span>${esc(c.nome[0].toUpperCase() + c.nome.slice(1))} · <span class="muted">${esc(c.papel)}</span></span>${badge(c.status)}</div>
-      <dl class="kv">
-        <dt>HEX</dt><dd><code>${esc(c.hex)}</code>${copyBtn(c.hex)}</dd>
-        <dt>RGB</dt><dd><code>${c.rgb.join(", ")}</code></dd>
-        <dt>OKLCH</dt><dd><code>${esc(c.oklch)}</code></dd>
-        <dt>CMYK</dt><dd><code>${c.cmyk.valor.join(" / ")}</code> ${badge(c.cmyk.status)}</dd>
-        <dt>Pantone</dt><dd>${c.pantone.valor ? `<code>${esc(c.pantone.valor)}</code> ${badge(c.pantone.status)}` : badge("pendente")}</dd>
-        <dt>No logo</dt><dd>${Math.round(c.participacao * 100)}% da área</dd>
-      </dl>${c.nota ? `<p class="small muted" style="margin:8px 0 0">${esc(c.nota)}</p>` : ""}</div></div>`;
-  }).join("");
-  const groups = [
-    ["Base", ["background", "foreground", "card", "border"]],
-    ["Marca", ["primary", "primary-foreground", "ring", "accent-brand"]],
-    ["Apoio", ["secondary", "muted", "muted-foreground", "accent"]],
-    ["Status", ["destructive", "success", "warning", "info"]],
-    ["Gráficos", ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"]],
-  ];
-  const modeBox = (m, label) => `<div class="mode ${m === "light" ? "t-light" : "t-dark"}" style="${cssVars(tk[m])}">
-    <h4>${label}</h4><div class="tok">${groups.map(([g, ks]) => `<div class="g">${g}</div>` + ks.filter((k) => tk[m][k]).map((k) =>
-      `<div><i style="background:${tk[m][k]}"></i><b>--${k}</b><br><span class="mono" style="font-size:10.5px;opacity:.8">${hx[m][k]}</span></div>`).join("")).join("")}</div></div>`;
-  const rows = BRAND.contraste.map((p) => {
-    const m = p.modo === "claro" ? "light" : "dark";
-    return `<tr><td><span class="aa" style="background:${tk[m][p.fundo]};color:${tk[m][p.texto]}">Aa</span></td>
-      <td><code>--${esc(p.texto)}</code> sobre <code>--${esc(p.fundo)}</code></td><td>${esc(p.modo)}</td>
-      <td class="mono">${p.razao.toFixed(2)}:1</td><td>${p.ok ? '<span class="ok">✓ passa</span>' : '<span class="no-ok">✕ reprovado</span>'}</td></tr>`;
-  }).join("");
-  return `<section id="cores"><h2>Cores</h2>
-    <p class="lead">As cores tiradas do logo e a paleta completa para telas, derivada da cor principal. CMYK é uma conversão automática; Pantone só a gráfica ou um catálogo definem.</p>
-    <h3>Cores do logo</h3><div class="grid g3">${logoCards}</div>
-    <h3 style="display:flex;gap:10px;align-items:center">Paleta para interfaces ${badge(tk.status)}</h3>
-    <p class="small muted" style="margin:-4px 0 14px;max-width:70ch">${esc(tk.nota)}</p>
-    <div class="modes">${modeBox("light", "Modo claro")}${modeBox("dark", "Modo escuro")}</div>
-    <h3>Contraste (WCAG AA, mínimo 4.5:1 para texto)</h3>
-    <table><thead><tr><th>Amostra</th><th>Par</th><th>Modo</th><th>Razão</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table>
-  </section>`;
-}
-
-function secTipo() {
-  const T = BRAND.tipografia;
-  const sample = (k, label, fam) => {
-    const it = T[k];
-    if (it.status === "pendente" || !it.valor) return gapBox(`Fonte ${label}`, it, k === "titulos"
-      ? "Informe a fonte usada no logo (está no arquivo original ou com quem criou) ou aprove uma semelhante gratuita do Google Fonts."
-      : "Escolha uma fonte legível para textos longos. Se não houver preferência, a dos títulos pode servir.");
-    const v = it.valor;
-    return `<div class="card"><div class="type-sample">
-      <div class="title" style="font-weight:600;display:flex;justify-content:space-between">${esc(label[0].toUpperCase() + label.slice(1))}: ${esc(v.familia)} ${badge(it.status)}</div>
-      <div class="big" style="font-family:var(${fam});font-weight:${(v.pesos || [700]).slice(-1)[0]}">Aa Bb Cc 123</div>
-      <div style="font-family:var(${fam});font-size:18px">O rápido grão de café pulou a cerca: ãéçõ!</div>
-      <p class="small muted" style="margin:10px 0 0">Pesos: ${(v.pesos || []).join(", ")}${v.google_fonts ? " · Google Fonts (gratuita)" : ""}${it.nota ? ` · ${esc(it.nota)}` : ""}</p></div></div>`;
-  };
-  const esc_ = T.escala;
-  return `<section id="tipografia"><h2>Tipografia</h2>
-    <p class="lead">As fontes da marca e a escala de tamanhos para telas.</p>
-    <div class="grid g2">${sample("titulos", "dos títulos", "--brand-heading")}${sample("texto", "do texto", "--brand-body")}</div>
-    <h3 style="display:flex;gap:10px;align-items:center">Escala ${badge(esc_.status)}</h3>
-    <div class="card">${esc_.valor.map((r) => `<div class="scale-row"><div class="small muted">${esc(r.nome)}<br><span class="mono">${r.tamanho}px / ${r.altura} / ${r.peso}</span></div>
-      <div style="font-family:var(${r.tamanho >= 24 ? "--brand-heading" : "--brand-body"});font-size:${r.tamanho}px;line-height:${r.altura};font-weight:${r.peso};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(BRAND.marca.nome)} em ${r.tamanho}px</div></div>`).join("")}</div>
-  </section>`;
-}
-
-function secForma() {
-  const F = BRAND.forma, tk = BRAND.tokens.light;
-  const radius = F.raio.valor || "0.5rem";
-  return `<section id="forma"><h2>Forma</h2><p class="lead">Arredondamento, bordas e sombras aplicados aos elementos de interface.</p>
-    <div class="t-light card" style="${cssVars(tk, { radius })};padding:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-      <span class="app-btn p">Botão</span><span class="app-input">Campo de texto</span>
-      <div class="app-card" style="width:220px"><b style="font-family:var(--brand-heading)">Card</b><div class="small" style="color:var(--muted-foreground)">Mesmo arredondamento, maior.</div></div>
-    </div>
-    <div class="grid g3" style="margin-top:16px">${field("Arredondamento", F.raio)}${field("Bordas", F.bordas)}${field("Sombras", F.sombras)}</div>
-  </section>`;
-}
-
-function secVoz() {
-  const V = BRAND.voz, M = BRAND.marca;
-  return `<section id="voz"><h2>Voz</h2><p class="lead">Como a marca escreve. Nada disso sai de um logo: precisa vir de quem conhece a marca.</p>
-    <div class="grid g2">${field("Slogan", M.slogan)}${field("Posicionamento", M.posicionamento)}${field("Personalidade", V.personalidade)}${field("Faça", V.faca)}${field("Evite", V.evite)}</div>
-  </section>`;
-}
-
-function secImagens() {
-  const I = BRAND.imagens;
-  const icons = [
-    '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    '<path d="M20 6 9 17l-5-5"/>',
-    '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-    '<path d="M12 5v14"/><path d="M5 12h14"/>',
-    '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
-    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-  ];
-  const iconRow = `<div style="display:flex;gap:18px;color:${BRAND.tokens.light.primary};margin:6px 0">${icons.map((p) =>
-    `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`).join("")}</div>`;
-  return `<section id="imagens"><h2>Imagens e ícones</h2><p class="lead">Estilo de fotografia, ilustração e ícones.</p>
-    <div class="grid g2">${field("Fotografia", I.fotografia)}${field("Ilustração", I.ilustracao)}${field("Ícones", I.icones, (v) => iconRow + `<div class="small">${esc(v)}</div>`)}</div>
-  </section>`;
-}
-
-function secAplicacoes() {
-  const tk = BRAND.tokens, o = original(), neg = versao("negativa") || o;
-  const mono = versao("mono-escura") || o;
-  const simb = BRAND.logo.simbolo.valor && file(BRAND.logo.simbolo.valor) ? BRAND.logo.simbolo.valor : o.arquivo;
-  const radius = BRAND.forma.raio.valor || "0.5rem";
-  const L = cssVars(tk.light, { radius }), D = cssVars(tk.dark, { radius });
-  const nome = esc(BRAND.marca.nome);
-  const slogan = BRAND.marca.slogan.valor ? esc(BRAND.marca.slogan.valor) : "Seu título aqui";
-  return `<section id="aplicacoes"><h2>Aplicações</h2>
-    <p class="lead">A marca aplicada em peças comuns, com as cores, fontes e formas deste kit. Textos entre aspas são de exemplo.</p>
-    <div class="grid g2">
-      <div class="card"><div class="tab"><div class="t"><img src="${file(simb)}" alt="">${nome}</div></div>
-        <div class="t-light" style="${L}"><div class="site-head"><img src="${file(o.arquivo)}" alt=""><div class="links"><span>Produtos</span><span>Sobre</span><span>Contato</span></div><span class="app-btn p">Fale conosco</span></div>
-        <div style="padding:28px 20px"><div style="font:700 26px/1.15 var(--brand-heading)">"${slogan}"</div><p style="color:var(--muted-foreground);font:15px var(--brand-body);max-width:40ch">"Uma frase curta explicando o que a marca faz e para quem."</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="app-btn p">Começar</span><span class="app-btn o">Saber mais</span></div></div></div>
-        <div class="body small muted">Navegador: favicon, cabeçalho e botões</div></div>
-      <div class="card"><div class="t-dark" style="${D};padding:20px">
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><span class="app-btn p">Primário</span><span class="app-btn s">Secundário</span><span class="app-btn o">Contorno</span><span class="app-btn d">Excluir</span></div>
-        <div class="app-card"><div style="font:700 17px var(--brand-heading)">Card no modo escuro</div><p style="color:var(--muted-foreground);margin:6px 0 12px;font:14px var(--brand-body)">Texto secundário sobre o card.</p><span class="app-input">nome@empresa.com</span></div>
-        </div><div class="body small muted">Componentes no modo escuro</div></div>
-      <div class="card"><div class="post" style="${L}"><img src="${file(neg.arquivo)}" alt=""><h4>"${slogan}"</h4><div style="font:13px var(--brand-body);opacity:.85">@${nome.toLowerCase().replace(/\s+/g, "")}</div></div><div class="body small muted">Post quadrado para redes sociais (1080×1080)</div></div>
-      <div class="card"><div style="padding:24px;display:grid;gap:16px;background:var(--page)">
-        <div class="bcard t-light" style="${L}"><img src="${file(o.arquivo)}" alt=""><div><div class="nm" style="color:var(--foreground)">"Nome Sobrenome"</div><div class="rl">"Cargo · email@marca.com"</div></div></div>
-        <div class="bcard" style="${L};background:var(--primary);color:var(--primary-foreground);align-items:center;justify-content:center"><img src="${file(neg.arquivo)}" alt="" style="align-self:center;height:40px"></div>
-        </div><div class="body small muted">Cartão de visita (85×55mm), frente e verso</div></div>
-      <div class="card"><div class="t-light sig" style="${L}"><img src="${file(o.arquivo)}" alt=""><div><b style="font-family:var(--brand-heading)">"Nome Sobrenome"</b><br><span style="color:var(--muted-foreground)">"Cargo" · ${nome}</span><br><span style="color:var(--primary)">"site.com.br"</span></div></div><div class="body small muted">Assinatura de e-mail</div></div>
-      <div class="card"><div class="stage" style="background:#fff;height:200px"><img src="${file(mono.arquivo)}" alt="" style="max-height:70px"></div><div class="body small muted">Documento impresso em uma cor</div></div>
-    </div>
-  </section>`;
-}
-
-function secArquivos() {
-  const vers = BRAND.logo.versoes.filter((v) => v.arquivo);
-  return `<section id="arquivos"><h2>Arquivos e código</h2>
-    <p class="lead">Os arquivos gerados ficam na mesma pasta deste HTML. Para usar a paleta no código, copie as variáveis abaixo (nomes do shadcn/ui).</p>
-    <table><thead><tr><th>Arquivo</th><th>Status</th><th class="no-print"></th></tr></thead><tbody>
-      ${vers.map((v) => `<tr><td><code>${esc(v.arquivo)}</code></td><td>${badge(v.status)}</td><td class="no-print"><a class="dl" href="${file(v.arquivo)}" download="${esc(v.arquivo.split("/").pop())}">Baixar</a></td></tr>`).join("")}
-      <tr><td><code>tokens.css</code></td><td>${badge("sugerido")}</td><td class="no-print">${copyBtn(BRAND._tokens_css, "tokens CSS")}</td></tr>
-      <tr><td><code>BRAND.md</code> <span class="muted small">· resumo em texto para pessoas e agentes de IA</span></td><td></td><td class="no-print"></td></tr>
-    </tbody></table>
-    <h3>tokens.css</h3><pre>${esc(BRAND._tokens_css)}</pre>
-  </section>`;
-}
-
-// ------------------------------------------------------------ montagem
-function render() {
-  document.title = `${BRAND.marca.nome} · Brand kit`;
-  loadFonts();
-  const o = original();
-  document.getElementById("who").innerHTML = `<img src="${file(o.arquivo)}" alt=""><span>${esc(BRAND.marca.nome)} · Brand kit</span>`;
-  document.getElementById("legend").innerHTML = Object.keys(STATUS).map(badge).join("");
-  const secs = [["visao", "Visão geral", null], ["logo", "Logo", "Logo"], ["cores", "Cores", "Cores"], ["tipografia", "Tipografia", "Tipografia"],
-    ["forma", "Forma", "Forma"], ["voz", "Voz", "Voz"], ["imagens", "Imagens", "Imagens"], ["aplicacoes", "Aplicações", null], ["arquivos", "Arquivos", null]];
-  const extraVoz = BRAND.pendencias.filter((p) => p.secao === "Marca").length;
-  document.getElementById("nav").innerHTML = secs.map(([id, t, s]) => {
-    const n = s ? countFor(s) + (s === "Voz" ? extraVoz : 0) : 0;
-    return `<a href="#${id}">${t}${n ? `<span class="n" title="${n} pendência(s)">${n}</span>` : ""}</a>`;
-  }).join("");
-  document.getElementById("main").innerHTML = [secVisao(), secLogo(), secCores(), secTipo(), secForma(), secVoz(), secImagens(), secAplicacoes(), secArquivos()].join("");
-  document.getElementById("foot").innerHTML = `Gerado em ${esc(BRAND.gerado_em)} com <b>brand-kit-do-logo</b>, skill de Cristiano Zannini (MIT). Revise os itens sugeridos e pendentes antes de distribuir.`;
-
-  document.getElementById("pdf").addEventListener("click", () => window.print());
-  document.addEventListener("click", async (e) => {
-    const b = e.target.closest("[data-copy]");
-    if (!b) return;
-    const text = b.getAttribute("data-copy");
-    try { await navigator.clipboard.writeText(text); }
-    catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
-    const old = b.textContent; b.textContent = "copiado"; setTimeout(() => (b.textContent = old), 1200);
+    const fundo = v.fundo === "escuro" ? D.fundo_escuro : "var(--palco)";
+    return `<div class="versao"><div class="vp" style="background:${fundo}"><img src="${file(v.arquivo)}" alt="Versão ${esc(v.nome)}"></div>
+      <h5 style="margin-top:14px">${esc(v.nome)}${sug(v)}</h5><p>${esc(v.descricao || "")}</p></div>`;
   });
+  return pagina(3, `<div class="versoes">${cards.join("")}</div>`);
 }
-render();
+
+function protecao() {
+  const L = B.logo, v = L.versoes[0];
+  const prop = L.principal.proporcao || 1;
+  const w = Math.min(95, 55 * prop), h = w / prop;
+  const f = (ok(L.area_protecao) && L.area_protecao.valor.fator) || 0.25;
+  const x = Math.max(4, h * f);
+  const regra = campo("Respiro mínimo", L.area_protecao, (val) => para(val.regra));
+  const tam = campo("Tamanho mínimo", L.tamanho_minimo, (val) =>
+    `<ul class="pontos"><li>Impressão: ${esc(val.impresso)}</li><li>Digital: ${esc(val.digital)}</li></ul>`);
+  const at = ok(L.tamanho_minimo) && L.tamanho_minimo.valor.atencao
+    ? `<div class="bloco"><div class="rot alerta">Atenção</div><p>${esc(L.tamanho_minimo.valor.atencao)}</p></div>` : "";
+  return pagina(4, `<div class="protecao">
+    <div class="palco" style="height:116mm"><div class="frame" style="padding:${x}mm">
+      <div class="xmark" style="width:${x}mm">X</div>
+      <img src="${file(v.arquivo)}" alt="Logo com área de proteção" style="width:${w}mm;height:${h}mm;object-fit:contain">
+    </div></div>
+    <div>${regra}${tam}${at}</div></div>`);
+}
+
+const XICON = `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#E53935" stroke-width="2.4"/><path d="M10 10l14 14M24 10L10 24" stroke="#E53935" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+function usosIncorretos() {
+  const src = file(B.logo.versoes[0].arquivo);
+  const listras = D.acentos.slice(0, 3).map((c, i) => `${c} ${i * 10}px,${c} ${(i + 1) * 10}px`).join(",");
+  const efeitos = {
+    distorcer: `<img src="${src}" alt="" style="transform:scale(1.5,.62)">`,
+    rotacionar: `<img src="${src}" alt="" style="transform:rotate(-22deg)">`,
+    trocar_cores: `<div class="fundo" style="background:${D.cor_errada_fundo}"><img src="${src}" alt="" style="filter:hue-rotate(150deg) saturate(1.6)"></div>`,
+    sombra: `<img src="${src}" alt="" style="filter:drop-shadow(5px 5px 0 rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(0,0,0,.35))">`,
+    fundo_conflitante: `<div class="fundo" style="background:repeating-linear-gradient(45deg,${listras} 30px)"><img src="${src}" alt=""></div>`,
+    recortar: `<img src="${src}" alt="" style="clip-path:inset(0 46% 0 0)">`,
+  };
+  const U = B.logo.usos_incorretos;
+  if (!ok(U)) return pagina(5, pend("usos incorretos", U));
+  return pagina(5, `<div class="erros">${U.valor.slice(0, 6).map((u) =>
+    `<div class="erro">${XICON}<div class="ep">${efeitos[u.efeito] || `<img src="${src}" alt="">`}</div><h5>${esc(u.titulo)}</h5><p>${esc(u.descricao)}</p></div>`).join("")}</div>`);
+}
+
+function cores() {
+  const C = B.cores, p = C.principal;
+  const pant = (c) => c.pantone ? esc(c.pantone) : `<span style="opacity:.7">a definir</span>`;
+  const princ = `<div class="cor-princ" style="background:${p.hex};color:${D.texto_sobre[p.hex]}">
+    <h4>${esc(p.nome)}</h4><div class="desc">${esc(p.descricao || "")}</div>
+    <div class="cods"><b>HEX ${p.hex}</b><br>RGB ${p._rgb}<br>CMYK ${p._cmyk} <span style="opacity:.7">(aprox.)</span><br>PANTONE ${pant(p)}</div></div>`;
+  const secs = C.secundarias.map((c) => `<div class="cor-sec ${D.claras.includes(c.hex) ? "borda" : ""}" style="background:${c.hex};color:${D.texto_sobre[c.hex]}">
+    <h5>${esc(c.nome)}</h5>HEX ${c.hex}<br>RGB ${c._rgb}${c.pantone ? `<br>PANTONE ${esc(c.pantone)}` : ""}</div>`).join("");
+  const prop = ok(C.proporcao) ? C.proporcao.valor : null;
+  const barra = prop ? `<div class="rot" style="margin-top:6mm">Proporção recomendada${sug(C.proporcao)}</div>
+    <div class="barra-prop">${prop.map((x) => `<div style="flex:${x.pct};background:${x.hex}"></div>`).join("")}</div>
+    <div class="legenda">${prop.map((x) => `${x.pct}% ${esc(x.nome)}`).join(" · ")}</div>` : "";
+  return pagina(6, `<div class="cores" style="height:${prop ? 106 : 122}mm">${princ}<div class="secs ${C.secundarias.length > 6 ? "c4" : ""}">${secs}</div></div>${barra}`);
+}
+
+function tipografia() {
+  const T = B.tipografia;
+  const lg = ok(T.logomarca) ? `<div class="tipo"><div class="lbl" style="color:var(--marca-tinta)">Fonte da logomarca${sug(T.logomarca)}</div>
+      <div class="fam logo">${esc(T.logomarca.valor.familia)}</div><p class="d">${esc(T.logomarca.valor.descricao || "")}</p>
+      <div class="alfa">ABCDEFGHIJKLM<br>abcdefghi 0123456</div>${TAG ? `<div class="tg" style="color:${D.tagline_cor}">${esc(TAG)}</div>` : ""}</div>`
+    : `<div class="tipo"><div class="lbl" style="color:var(--marca-tinta)">Fonte da logomarca</div>${pend("fonte da logomarca", T.logomarca)}</div>`;
+  const tx = ok(T.texto) ? `<div class="tipo"><div class="lbl" style="color:${D.sublinhado_tinta}">Fonte de texto${sug(T.texto)}</div>
+      <div class="fam">${esc(T.texto.valor.familia)}</div><p class="d">${esc(T.texto.valor.descricao || "")}</p>
+      <div class="pesos">${(T.texto.valor.pesos || [400, 700]).slice().sort((a, b) => b - a).map((w, i) =>
+        `<div style="font-weight:${w};font-size:${Math.max(16, 28 - i * 3)}px">${esc(T.texto.valor.familia)} ${esc(NOMES_PESO[w] || w)}</div>`).join("")}
+      <div style="color:var(--fraco);font-size:16px;margin-top:2px">abc 0123456789</div></div></div>`
+    : `<div class="tipo"><div class="lbl">Fonte de texto</div>${pend("fonte de texto", T.texto)}</div>`;
+  return pagina(7, `<div class="tipos">${lg}${tx}</div>`);
+}
+
+function estiloVisual() {
+  const E = B.estilo_visual;
+  const esq = campo("Linguagem gráfica", E.linguagem) + campo("Composição", E.composicao) + campo("Tratamento de cor", E.tratamento_cor) +
+    campo("O que evitar", E.evitar, (v) => `<ul class="pontos alerta">${v.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`, "alerta");
+  return pagina(8, `<div class="cols" style="grid-template-columns:1.45fr 1fr;gap:10mm"><div>${esq}</div>
+    <div class="palco" style="height:112mm;flex-direction:column;padding:14mm 12mm 10mm">
+      <img src="${file(B.logo.versoes[0].arquivo)}" alt="" style="max-height:70mm;margin:auto">
+      <div style="align-self:flex-start;font-size:11px;font-weight:800;color:${D.sublinhado_tinta};text-transform:uppercase">Referência · estilo da marca</div></div></div>`);
+}
+
+function aplicacoes() {
+  const A = B.aplicacoes;
+  if (!ok(A)) return pagina(9, pend("aplicações", A));
+  return pagina(9, `<div class="apls">${A.valor.slice(0, 4).map((a, i) => {
+    const c = acento(i), v = versao(a.versao);
+    const fundo = v.fundo === "escuro" ? `background:${D.fundo_escuro}` : "";
+    return `<div class="apl"><div class="cab" style="background:${c};color:${D.texto_sobre[c]}">${esc(a.titulo)}${i === 0 ? sug(A) : ""}</div>
+      <div class="ap" style="${fundo}"><img src="${file(v.arquivo)}" alt=""></div><p>${esc(a.descricao)}</p></div>`;
+  }).join("")}</div>`);
+}
+
+function vozTom() {
+  const V = B.voz;
+  const attrs = ok(V.atributos) ? `<div class="attrs">${V.atributos.valor.slice(0, 4).map((a, i) => {
+    const c = acento(i); return `<div class="attr" style="background:${c};color:${D.texto_sobre[c]}"><h5>${esc(a.titulo)}</h5><p>${esc(a.descricao)}</p></div>`;
+  }).join("")}</div>` : `<div class="bloco">${pend("atributos da voz", V.atributos)}</div>`;
+  const lista = (it, titulo, cor) => `<div><div class="t" style="background:${cor}">${titulo}${sug(it)}</div>${ok(it)
+    ? `<ul>${it.valor.map((x) => `<li>"${esc(x)}"</li>`).join("")}</ul>` : pend(titulo.toLowerCase(), it)}</div>`;
+  return pagina(10, `${attrs}<div class="rot">Como falamos</div><div class="falas" style="margin-top:4mm">${lista(V.diga, "Diga", D.sublinhado_tinta)}${lista(V.nao_diga, "Não diga", "#E53935")}</div>`);
+}
+
+document.getElementById("paginas").innerHTML = [capa(), sumario(), aMarca(), logoPrincipal(), versoes(), protecao(),
+  usosIncorretos(), cores(), tipografia(), estiloVisual(), aplicacoes(), vozTom(), contracapa()].join("");
+
+// revisão (só na tela)
+const R = B._revisao;
+document.getElementById("b-nome").textContent = `Manual de marca · ${NOME}`;
+document.getElementById("b-cont").textContent = `${R.pendentes.length} a definir · ${R.atencao.length} de atenção · ${R.sugeridos} sugestões`;
+document.getElementById("b-rev").textContent = `Revisão (${R.pendentes.length + R.atencao.length})`;
+document.getElementById("b-rev").onclick = () => document.getElementById("revisao").classList.toggle("aberta");
+const linha = (x, tipo) => `<div class="rev-item"><span class="tipo ${tipo}">${tipo === "atencao" ? "Atenção" : "A definir"}</span><div><b>${esc(x.secao)} · ${esc(x.item)}</b>${esc(x.descricao || "")}${x.como_resolver ? `<div class="como">Como resolver: ${esc(x.como_resolver)}</div>` : ""}</div></div>`;
+document.getElementById("revisao").innerHTML = `<h3>Revisão do manual</h3><p>Esta lista não sai no PDF. No manual, o que falta aparece como caixa tracejada "A definir"; as etiquetas azuis "sugestão" só aparecem na tela.</p>
+  ${R.atencao.map((x) => linha(x, "atencao")).join("")}${R.pendentes.map((x) => linha(x, "pendente")).join("")}`;
 </script>
 </body>
 </html>
